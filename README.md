@@ -1,11 +1,8 @@
 # FatStore — Website Cửa Hàng Game
 
-Đồ án học phần **Thiết kế Web** — Giao diện cửa hàng game trực tuyến xây dựng bằng HTML5 và CSS3 thuần.
+Đồ án học phần **Thiết kế Web** — HTML5, CSS3 & Vanilla JavaScript.
 
-## Tính năng chính
-- Trang chủ showcase game nổi bật, danh sách sản phẩm (`games.html`).
-- Trang chi tiết riêng cho từng tựa game (Cyberpunk 2077, Elden Ring, God of War, GTA V, Red Dead Redemption 2, The Witcher 3).
-- Trang giới thiệu (`about.html`), đăng nhập (`login.html`) và đăng ký (`register.html`).
-
-## Công nghệ sử dụng
-- HTML5, CSS3 (Responsive Layout)
+## Nâng cấp v2 (Chuẩn kỹ sư & Ràng buộc chặt)
+- **Bảng màu mới:** Obsidian Gaming (`#0b0e17`) + Electric Cyan (`#38bdf8`) + Warm Amber (`#f59e0b`), thẻ game nghiêng 3D nhẹ khi hover.
+- **Tương tác `store.js`:** tự động đánh dấu đúng link menu `active`, tìm kiếm/lọc (`Tất cả`, `Giảm giá`, `Hot`, `Mới`), sắp xếp giá, giỏ hàng Drawer (`localStorage`).
+- **Ràng buộc & cảnh báo:** giới hạn 5 bản/game, xác nhận đặt trước & xóa giỏ, kiểm tra email/mật khẩu ≥ 6 ký tự, thanh đo độ mạnh mật khẩu & xác nhận khớp mật khẩu trên form đăng ký.
