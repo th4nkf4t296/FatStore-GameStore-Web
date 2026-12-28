@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FatStore - Trang Chủ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <a href="index.html" class="logo">
+        <img src="pic/logo-removebg-preview.png" alt="FatStore Logo">
+        </a>
+        <nav>
+        <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="games.html">Sản Phẩm</a></li>
+            <li><a href="about.html">Giới Thiệu</a></li>
+            <li><a href="login.html" class="active">Đăng Nhập</a></li>
+            <li><a href="register.html">Đăng Ký</a></li>
+        </ul>
+        </nav>
+    </div>
+    </header>
+
+    <section class="hero">
+        <div class="slides">        
+            <div class="slide active" style="background-image: url('pic/cyberpunk.jpg');">
+                <div class="hero-content">
+                    <h1>Thế Giới Game Trong Tầm Tay</h1>
+                    <p>Khám phá những tựa game đỉnh cao với giá tốt nhất</p>
+                    <a href="games.html" class="btn">Xem Ngay</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('pic/Elden_Ring_player_character_landscape.jpeg');">
+                <div class="hero-content">
+                    <h1>Phiêu Lưu Cùng Chiến Hữu</h1>
+                    <p>Tham gia thế giới mở đầy thử thách và hành động</p>
+                    <a href="games.html" class="btn">Khám Phá Ngay</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('pic/GTAVN.jpg');">
+                <div class="hero-content">
+                    <h1>Giảm Giá Đặc Biệt Cuối Tuần</h1>
+                    <p>Những tựa game hot nhất đang chờ bạn!</p>
+                    <a href="games.html" class="btn">Mua Ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </section>
+
+
+    <main class="container">
+    <section class="featured-games">
+        <h2>Game Nổi Bật</h2>
+
+        <div class="game-grid">
+        <div class="game-card sale">
+            <span class="badge sale">-35%</span>
+            <img src="pic/CYBER.jpg" alt="Cyberpunk 2077">
+            <div class="game-card-content">
+            <h3>Cyberpunk 2077</h3>
+            <p class="old-price">990,000đ</p>
+            <p class="new-price">640,000đ</p>
+            <a href="cyber-detail.html" class="btn">Xem Chi Tiết</a>
+            </div>
+        </div>
+
+        <div class="game-card hot">
+            <span class="badge hot">HOT 🔥</span>
+            <img src="pic/GTAVN.jpg" alt="Grand Theft Auto V">
+            <div class="game-card-content">
+            <h3>Grand Theft Auto V</h3>
+            <p class="old-price">350,000đ</p>
+            <p class="new-price">250,000đ</p>
+            <a href="gtav-detail.html" class="btn">Xem Chi Tiết</a>
+            </div>
+        </div>
+
+        <div class="game-card new">
+            <span class="badge new">NEW ✨</span>
+            <img src="pic/Elden_Ring_player_character_landscape.jpeg" alt="Elden Ring">
+            <div class="game-card-content">
+            <h3>Elden Ring</h3>
+            <p class="old-price">1,200,000đ</p>
+            <p class="new-price">1,050,000đ</p>
+            <a href="elden-detail.html" class="btn">Xem Chi Tiết</a>
+            </div>
+        </div>
+        </div>
+    </section>
+    </main>
+
+
+        <footer>
+            <p>Bản quyền &copy;  MSSV: 2001240353 - Họ tên: Dương Thành Phát - Lớp: 15DHTH03 - Bài tập cá nhân số 2</p>
+        </footer>
+     <script>
+        let currentSlide = 0; // ✅ Vị trí hiện tại của slide (0 = slide đầu tiên)
+
+        const slides = document.querySelectorAll('.slide'); // ✅ Lấy tất cả các phần tử có class "slide"
+        const totalSlides = slides.length; // ✅ Đếm tổng số slide trong trình chiếu
+
+        // 👉 Khi bấm nút "next" (mũi tên phải)
+        document.querySelector('.next').addEventListener('click', () => {
+            changeSlide(1); // ✅ Chuyển tới slide kế tiếp
+        });
+
+        // 👉 Khi bấm nút "prev" (mũi tên trái)
+        document.querySelector('.prev').addEventListener('click', () => {
+            changeSlide(-1); // ✅ Quay về slide trước đó
+        });
+
+        // 🌀 Hàm đổi slide (chuyển ảnh)
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active'); // ✅ Ẩn slide hiện tại (bỏ class "active")
+
+            // ✅ Tính chỉ số slide mới:
+            //    - Cộng thêm direction (1 hoặc -1)
+            //    - + totalSlides để tránh số âm
+            //    - % totalSlides để quay vòng lại (vượt quá thì về đầu)
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+
+            slides[currentSlide].classList.add('active'); // ✅ Hiện slide mới (thêm class "active")
+        }
+
+        // ⏱️ Tự động chuyển slide sau mỗi 5 giây
+        setInterval(() => {
+            changeSlide(1); // ✅ Gọi hàm đổi sang slide kế tiếp
+        }, 5000); // ✅ 5000ms = 5 giây
+    </script>
+
+
+</body>
+</html>

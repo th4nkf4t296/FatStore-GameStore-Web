@@ -1,0 +1,400 @@
+/* === CÀI ĐẶT CHUNG === */
+* {
+  margin: 0; /* ✅ Xóa khoảng cách mặc định của trình duyệt */
+  padding: 0; /* ✅ Xóa padding mặc định */
+  box-sizing: border-box; /* ✅ Tính kích thước phần tử bao gồm cả border và padding */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif; /* ✅ Chọn font chữ chính */
+  background: #1e1e2f; /* ✅ Màu nền tối cho toàn trang */
+  color: #f5f5f5; /* ✅ Màu chữ mặc định */
+  line-height: 1.6; /* ✅ Tăng khoảng cách giữa các dòng cho dễ đọc */
+}
+
+.container {
+  width: 90%; /* ✅ Chiếm 90% chiều ngang khung trình duyệt */
+  max-width: 1100px; /* ✅ Giới hạn tối đa chiều rộng */
+  margin: 0 auto; /* ✅ Căn giữa nội dung */
+}
+
+/* === HIỆU ỨNG CHUNG === */
+.hover-glow {
+  transition: 0.3s; /* ✅ Tạo hiệu ứng mượt khi hover */
+}
+
+.hover-glow:hover {
+  transform: translateY(-5px); /* ✅ Nổi nhẹ lên khi rê chuột */
+  border-color: #ff7b00 !important; /* ✅ Đổi viền sang màu cam */
+  box-shadow: 0 0 15px #ff7b00; /* ✅ Tỏa sáng viền */
+}
+
+/* === HEADER & MENU === */
+header {
+  background: linear-gradient(90deg, #5d26c1, #7b2ff7); /* ✅ Nền chuyển màu tím xanh */
+  color: #fff; /* ✅ Màu chữ trắng */
+  padding: 10px 0; /* ✅ Khoảng cách trên dưới */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4); /* ✅ Đổ bóng nhẹ dưới header */
+}
+
+header .container {
+  display: flex; /* ✅ Sắp xếp ngang logo & menu */
+  justify-content: space-between; /* ✅ Đưa logo sang trái, menu sang phải */
+  align-items: center; /* ✅ Căn giữa theo chiều dọc */
+  width: 95%; /* ✅ Hơi thu nhỏ cho đẹp */
+  margin: 0 auto; /* ✅ Căn giữa header */
+}
+
+/* === LOGO === */
+.logo img {
+  height: 65px; /* ✅ Chiều cao logo */
+  width: auto; /* ✅ Giữ tỉ lệ gốc */
+  display: block; /* ✅ Loại bỏ khoảng trống ảnh */
+  object-fit: contain; /* ✅ Giữ ảnh trong khung mà không bị méo */
+  background: transparent; /* ✅ Xóa nền trắng logo */
+  border: none; /* ✅ Không viền */
+  border-radius: 0; /* ✅ Không bo góc */
+  filter: none; /* ✅ Bỏ hiệu ứng lọc màu */
+  transition: transform 0.3s ease; /* ✅ Mượt khi phóng to */
+  margin-left: 0; /* ✅ Dính sát mép trái */
+}
+
+.logo img:hover {
+  transform: scale(1.05); /* ✅ Logo phóng to nhẹ khi hover */
+}
+
+/* === MENU CHÍNH === */
+nav ul {
+  list-style: none; /* ✅ Bỏ dấu chấm danh sách */
+  display: flex; /* ✅ Sắp xếp menu theo hàng ngang */
+  gap: 20px; /* ✅ Khoảng cách giữa các mục menu */
+}
+
+nav a {
+  color: #fff; /* ✅ Màu chữ menu */
+  text-decoration: none; /* ✅ Bỏ gạch chân */
+  padding: 8px 14px; /* ✅ Tăng vùng bấm */
+  border-radius: 6px; /* ✅ Bo góc nhẹ */
+  transition: 0.3s; /* ✅ Mượt khi đổi màu */
+  font-weight: 500; /* ✅ Chữ đậm vừa phải */
+}
+
+nav a:hover {
+  background: #ffb347; /* ✅ Khi hover đổi nền sang cam */
+  color: #1e1e2f; /* ✅ Đổi chữ thành màu tối */
+}
+
+/* === HERO SLIDESHOW === */
+.hero {
+  position: relative; /* ✅ Dùng làm khung chứa slide */
+  width: 100%; /* ✅ Chiếm toàn màn hình ngang */
+  height: 650px; /* ✅ Chiều cao banner */
+  overflow: hidden; /* ✅ Ẩn phần vượt ra ngoài */
+  border-bottom: 3px solid #ff7b00; /* ✅ Viền cam dưới banner */
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* === MỖI SLIDE === */
+.slide {
+  position: absolute; /* ✅ Chồng lên nhau */
+  width: 100%;
+  height: 100%;
+  background-size: cover; /* ✅ Ảnh phủ đầy khung */
+  background-position: center; /* ✅ Canh giữa ảnh */
+  opacity: 0; /* ✅ Ẩn slide mặc định */
+  transition: opacity 1.2s ease-in-out, transform 6s ease; /* ✅ Hiệu ứng mờ & phóng to nhẹ */
+  display: flex; /* ✅ Căn giữa nội dung trong slide */
+  align-items: center;
+  justify-content: center;
+  transform: scale(1.05); /* ✅ Nhẹ nhàng phóng to ảnh khi chưa active */
+}
+
+.slide.active {
+  opacity: 1; /* ✅ Hiện slide đang chạy */
+  transform: scale(1); /* ✅ Zoom nhẹ cho hiệu ứng mượt */
+}
+
+/* === NỘI DUNG TRÊN SLIDE === */
+.hero-content {
+  text-align: center; /* ✅ Căn giữa chữ */
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55); /* ✅ Nền đen mờ */
+  padding: 45px 60px;
+  border-radius: 15px; /* ✅ Bo tròn khung chữ */
+  box-shadow: 0 0 25px rgba(255, 123, 0, 0.6); /* ✅ Viền sáng cam */
+  backdrop-filter: blur(3px); /* ✅ Làm mờ nền sau */
+}
+
+.hero-content h1 {
+  font-size: 54px; /* ✅ Tiêu đề lớn */
+  margin-bottom: 15px;
+  color: #ffb347; /* ✅ Màu vàng cam */
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8); /* ✅ Bóng chữ */
+}
+
+.hero-content p {
+  font-size: 22px;
+  margin-bottom: 30px;
+  color: #f5f5f5;
+}
+
+.hero .btn {
+  background: #ff7b00;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  font-size: 18px;
+}
+
+.hero .btn:hover {
+  background: #ffb347;
+  color: #1e1e2f;
+  transform: translateY(-3px); /* ✅ Nút nổi lên khi hover */
+}
+
+/* === NÚT MŨI TÊN SLIDE === */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5); /* ✅ Nền đen mờ */
+  border: none;
+  color: #fff;
+  font-size: 42px;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(255, 123, 0, 0.8); /* ✅ Hover sang cam */
+  transform: translateY(-50%) scale(1.1); /* ✅ Phóng to nhẹ */
+}
+
+.prev { left: 25px; } /* ✅ Đặt bên trái */
+.next { right: 25px; } /* ✅ Đặt bên phải */
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, rgba(30, 30, 47, 1), transparent); /* ✅ Làm bóng mờ dưới banner */
+  z-index: 5;
+}
+
+/* === NÚT CHUNG === */
+.btn {
+  display: inline-block;
+  background: #ff7b00;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  transition: 0.3s;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #ffb347;
+  color: #1e1e2f;
+}
+
+/* === DANH SÁCH GAME === */
+.featured-games {
+  padding: 40px 0;
+}
+
+.featured-games h2 {
+  text-align: center;
+  color: #ffb347;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.game-grid {
+  display: flex;
+  flex-wrap: wrap; /* ✅ Tự xuống hàng nếu đầy */
+  gap: 20px;
+  justify-content: center; /* ✅ Căn giữa các game */
+}
+
+/* === NHÃN GIẢM GIÁ / HOT / NEW === */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff7b00;
+  color: #fff;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.badge.sale { background: #b70303; }   /* Màu đỏ cam giảm giá */
+.badge.hot { background: #ffb347; color: #1e1e2f; }
+.badge.new { background: #7b2ff7; }
+.badge.featured { background: #00d4ff; color: #1e1e2f; }
+
+/* === GAME CARD NÂNG CẤP === */
+.game-card {
+  position: relative;
+  background: #2a2a3d;
+  border: 1px solid #444;
+  border-radius: 8px;
+  text-align: center;
+  width: 300px;
+  padding: 15px;
+  transition: 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.game-card img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  transition: transform 0.4s ease;
+}
+
+
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff7b00;
+  box-shadow: 0 0 12px #ff7b00;
+}
+
+/* Giá gốc và giá mới */
+.old-price {
+  text-decoration: line-through;
+  color: #bbb;
+  font-size: 15px;
+}
+
+.new-price {
+  color: #ffb347;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+/* === FORM (Đăng nhập / Đăng ký) === */
+.form-container {
+  background: #2a2a3d;
+  padding: 25px;
+  margin: 40px auto;
+  border: 1px solid #444;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #ffb347;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #ffb347;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #666;
+  border-radius: 5px;
+  background: #1e1e2f;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #ff7b00;
+  outline: none;
+}
+
+/* === GIỚI THIỆU === */
+.about-section {
+  background: #2a2a3d;
+  padding: 25px;
+  margin: 40px auto;
+  border: 1px solid #444;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.about-section img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #ff7b00;
+  object-fit: cover;
+}
+
+.about-info h3 {
+  color: #ffb347;
+}
+/* "Chưa có tài khoản?" và link "Đăng ký ngay" "Dang nhap */
+.register-text {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffffff; /* màu xám sáng cho phần chữ */
+  font-size: 15px;
+}
+
+.register-text a {
+  color: #ffb347; /* màu cam sáng nổi bật */
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.register-text a:hover {
+  color: #ff7b00; /* đậm hơn khi hover */
+  text-decoration: underline;
+}
+
+
+/* === FOOTER === */
+footer {
+  background: linear-gradient(90deg, #3a0ca3, #7209b7); /* ✅ Nền tím đậm */
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  font-size: 14px;
+  border-top: 2px solid #ff7b00; /* ✅ Viền cam trên footer */
+  font-family: "Segoe UI", Arial, sans-serif
+}
+footer p {
+  color: #f3f3f3;
+  text-decoration: none;
+  font-weight: 600;
+}
